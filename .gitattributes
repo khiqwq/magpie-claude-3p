@@ -1,0 +1,3 @@
+# Keep the source checksums stable across Git checkouts on Windows and macOS.
+* text=auto eol=lf
+*.cmd -text

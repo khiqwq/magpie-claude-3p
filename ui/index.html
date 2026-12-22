@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="page-key" content="__PAGE_KEY__">
+  <title>3P Claude Desktop</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="manage.js"></script>
+  <script defer src="translation.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="m7.8 12.2 2.8 2.8 5.7-6"/></symbol>
+  <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4.5 2.9h15a2.2 2.2 0 0 1 2.2 2.2v10a2.3 2.3 0 0 1-2.3 2.3h-8.2L6 22v-4.6H4.5a2.2 2.2 0 0 1-2.2-2.2v-10a2.3 2.3 0 0 1 2.2-2.3Z"/><path d="m8.5 14 3.3-8h.5l3.2 8m-6-2.4h5"/></symbol>
+  <symbol id="i-version" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.3 7.2M3 5v6h6M12 7v5l3 2"/></symbol>
+  <symbol id="i-extension" viewBox="0 0 24 24"><path d="M4 4h6a2.5 2.5 0 1 1 5 0h5v6a2.5 2.5 0 1 0 0 5v5h-6a2.5 2.5 0 1 0-5 0H4v-5a2.5 2.5 0 1 1 0-5Z"/></symbol>
+  <symbol id="i-backup" viewBox="0 0 24 24"><path d="M4 9v11h16V9M3 4h18v5H3zM9 13h6"/></symbol>
+  <symbol id="i-health" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M5 3.4A1.4 1.4 0 0 1 6.4 2H14l5 5v13.5a1.5 1.5 0 0 1-1.5 1.5H6.4A1.4 1.4 0 0 1 5 20.6Z"/><path d="M13.7 2.6V8h5M8 11.4h8M8 15h8M8 18.5h6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><circle cx="4.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/></g></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7.2M.8 9.3 3 12l2.8-2.7M12 6.4V12l4.3 2.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.8 4.4 4.5L19 6.8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1.4 7.2M20 4.5V10h-5.5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+</svg>
+<main class="window" id="window" aria-label="3P Claude Desktop">
+  <header>
+    <div class="lights" role="group" aria-label="窗口控制">
+      <button id="compact" aria-label="收起或展开面板" title="收起或展开面板"><span aria-hidden="true">×</span></button>
+      <button id="fold" aria-label="收起或展开日志" title="收起或展开日志"><span aria-hidden="true">−</span></button>
+      <button id="zoom" aria-label="移到独立窗口" title="移到独立窗口"><span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="title"><h1>3P Claude Desktop</h1><div id="subtitle">读取本机版本…</div></div>
+    <nav class="tools" aria-label="工具栏">
+      <button id="refresh" title="刷新本机状态" aria-label="刷新本机状态"><svg><use href="#i-refresh"/></svg></button>
+      <button data-open="language" title="中文支持" aria-label="中文支持"><svg><use href="#i-translate"/></svg></button>
+      <button data-open="log" title="全部日志" aria-label="全部日志"><svg><use href="#i-log"/></svg></button>
+      <button id="more" title="更多操作" aria-label="更多操作" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><svg><use href="#i-more"/></svg></button>
+    </nav>
+    <div role="menu" id="menu" hidden>
+      <button role="menuitem" id="reloadPage" title="只重新加载页面，不停用插件或断开 Agent">重新加载管理页</button>
+      <button role="menuitem" data-open="version" id="updates">检查更新</button>
+      <button role="menuitemcheckbox" id="desktopTools" aria-label="Computer Use 与内置浏览器" aria-checked="false" disabled><svg aria-hidden="true"><use href="#i-check"/></svg>Computer Use 与内置浏览器</button>
+      <hr>
+      <button role="menuitem" data-action="open">打开 3P Claude Desktop</button>
+      <button role="menuitem" data-action="data">数据目录</button>
+    </div>
+  </header>
+  <div id="content">
+    <section class="summary" aria-label="版本、Agent 与语言">
+      <button data-open="version"><img src="official-icon.png" alt=""><span>官方 Claude Desktop</span><span class="value" id="official">—</span></button>
+      <button data-open="version"><img src="edition-icon.png" alt=""><span>3P Claude Desktop</span><span class="value" id="edition">—</span></button>
+      <button data-open="version"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span>3P Agent</span><span class="value" id="agent">—</span></button>
+      <button data-open="language"><svg><use href="#i-translate"/></svg><span>中文支持</span><span class="value" id="zh">—</span></button>
+    </section>
+    <nav id="manage" aria-label="本机管理">
+      <button data-open="versions"><svg aria-hidden="true"><use href="#i-version"/></svg>版本管理</button>
+      <button data-open="extensions"><svg aria-hidden="true"><use href="#i-extension"/></svg>桌面扩展</button>
+      <button data-open="backups"><svg aria-hidden="true"><use href="#i-backup"/></svg>备份恢复</button>
+      <button data-open="diagnostics"><svg aria-hidden="true"><use href="#i-health"/></svg>兼容诊断</button>
+    </nav>
+    <div id="warning" role="status" hidden></div>
+    <div class="localActions actions">
+      <button data-open="translate" aria-label="汉化管理" title="查看覆盖率、译文和模型补译">汉化管理</button>
+      <button data-open="build" id="build">本机构建</button>
+      <button id="startEdition" class="primary">打开 3P Claude Desktop</button>
+    </div>
+    <div id="job" role="status" hidden></div>
+    <section id="journal" aria-label="最近的操作记录">
+      <div class="sectionHead"><h2>操作记录</h2><button id="clear">清除</button></div>
+      <div class="tableWrap"><table><thead><tr><th>时间</th><th>操作</th><th>结果</th><th>详情</th></tr></thead><tbody id="rows"></tbody></table>
+      <p id="empty" hidden>还没有日志</p></div>
+    </section>
+    <footer><button data-open="schedule"><svg><use href="#i-auto"/></svg><span id="auto">自动检查</span></button><span id="next"></span></footer>
+  </div>
+  <div id="detachedNotice" role="status" hidden>
+    <p>此页面已移到 Magpie 外的独立窗口。</p>
+    <button id="returnEmbedded">返回嵌入页</button>
+  </div>
+  <button id="expand" hidden>展开面板</button>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+  <div id="details"></div>
+</dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+</body></html>
