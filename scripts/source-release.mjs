@@ -7,7 +7,9 @@ import assert from 'node:assert/strict';
 import {emptyIconModule} from '../lib/app-icons.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const files=[
-  'README.md','CHANGELOG.md','.gitignore','.gitattributes','package.json','index.mjs','claude-3p.agent.js','build.mjs','build.cmd','build-edition.mjs','build-edition.ps1','edition-deps.lock.json',
+  'LICENSE','NOTICE.md','README.md','README.en.md','CHANGELOG.md','CONTRIBUTING.md',
+  'docs/guide.md','docs/troubleshooting.md',
+  '.gitignore','.gitattributes','package.json','index.mjs','claude-3p.agent.js','build.mjs','build.cmd','build-edition.mjs','build-edition.ps1','edition-deps.lock.json',
   ...['Chinese.cs','Desktop.cs','Edition.cs','code-zh.js','desktop-tools.mjs','desktop.mjs','edition.mjs','locale.mjs','manager.mjs','service.mjs','zh-CN.json','mac.mjs','windows.mjs','icon.mjs','web-build.mjs','translation.mjs','jobs.mjs','preferences.mjs','agent.mjs','session-control.mjs','sessions.mjs','runtime.mjs','voice.mjs','voice-settings.mjs','Voice.cs','maintenance.mjs','versions.mjs','backup.mjs','extensions.mjs','model-options.mjs','diagnostics.mjs'].map(f=>'lib/'+f),
   'lib/detached-page.mjs','lib/context-window.mjs','test/context-window.test.mjs','test/context-engine.mjs','test/context-desktop.mjs',
   'lib/app-icons.mjs','lib/composer-voice.mjs','lib/effort-menu.mjs','lib/stats-card.mjs','test/stats-card.test.mjs','lib/window-capture.mjs','test/window-capture.test.mjs',
